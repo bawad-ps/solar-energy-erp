@@ -42,6 +42,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('invoices', InvoiceController::class);
     Route::post('invoices/{invoice}/mark-paid', [InvoiceController::class, 'markPaid'])->name('invoices.mark-paid');
     Route::post('invoices/{invoice}/send', [InvoiceController::class, 'send'])->name('invoices.send');
+    Route::get('invoices/{invoice}/download', [InvoiceController::class, 'downloadPDF'])->name('invoices.download');
 });
 
 // Auth routes (provided by Laravel Breeze / Jetstream)

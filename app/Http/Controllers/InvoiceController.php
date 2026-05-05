@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use Mccarlosen\LaravelMpdf\Facades\LaravelMpdf as PDF;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Product;
@@ -173,5 +174,21 @@ class InvoiceController extends Controller
         // TODO: dispatch SendInvoiceEmail job here
 
         return back()->with('success', "Invoice {$invoice->invoice_number} marked as sent.");
+    }
+
+    public function downloadPDF(Invoice $invoice)
+    {
+        $invoice->load(['customer', 'project']);
+
+        // إعدادات mPDF لدعم تشابك الأحرف العربية تلقائياً
+        $config = [
+            'autoArabic' => true,
+            'autoLangToFont' => true,
+            'autoScriptToLang' => true,
+        ];
+
+        $pdf = PDF::loadView('invoices.pdf', compact('invoice'), [], $config);
+
+        return $pdf->download("Invoice_{$invoice->invoice_number}.pdf");
     }
 }
